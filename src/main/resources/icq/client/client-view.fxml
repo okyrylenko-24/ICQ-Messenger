@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Orientation?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="icq.client.ClientController">
+    <styleClass>
+        <String fx:value="root-pane"/>
+    </styleClass>
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <top>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="12" right="12" bottom="6" left="12"/>
+            </padding>
+            <children>
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <children>
+                        <Text fx:id="titleText" text="ICQ // PHOENIX EDITION">
+                            <styleClass>
+                                <String fx:value="title-text"/>
+                            </styleClass>
+                        </Text>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="countLabel" text="0 messages">
+                            <styleClass>
+                                <String fx:value="meta-label"/>
+                            </styleClass>
+                        </Label>
+                        <Label fx:id="statusLabel" text="OFFLINE">
+                            <styleClass>
+                                <String fx:value="status-chip"/>
+                                <String fx:value="status-offline"/>
+                            </styleClass>
+                        </Label>
+                    </children>
+                </HBox>
+
+                <HBox spacing="10">
+                    <styleClass>
+                        <String fx:value="connect-bar"/>
+                    </styleClass>
+                    <children>
+                        <Label text="Host"/>
+                        <TextField fx:id="hostField" text="127.0.0.1" promptText="Server host"/>
+                        <Label text="Port"/>
+                        <TextField fx:id="portField" text="5555" promptText="Port"/>
+                        <Label text="Username"/>
+                        <TextField fx:id="userField" promptText="Your nickname"/>
+                        <Button fx:id="connectBtn" text="Connect">
+                            <styleClass>
+                                <String fx:value="gold-button"/>
+                                <String fx:value="elevated-button"/>
+                                <String fx:value="scalable-button"/>
+                            </styleClass>
+                        </Button>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="8">
+            <children>
+                <VBox spacing="2">
+                    <styleClass>
+                        <String fx:value="chat-header-box"/>
+                    </styleClass>
+                    <children>
+                        <Label fx:id="chatHeaderLabel">
+                            <styleClass>
+                                <String fx:value="chat-header"/>
+                            </styleClass>
+                        </Label>
+                        <Label fx:id="chatSubtitleLabel">
+                            <styleClass>
+                                <String fx:value="chat-subtitle"/>
+                            </styleClass>
+                        </Label>
+                    </children>
+                </VBox>
+
+                <HBox spacing="10">
+                    <styleClass>
+                        <String fx:value="search-bar"/>
+                    </styleClass>
+                    <children>
+                        <Label text="Find"/>
+                        <TextField fx:id="searchField" promptText="Search in this chat..." HBox.hgrow="ALWAYS">
+                            <styleClass>
+                                <String fx:value="search-field"/>
+                            </styleClass>
+                        </TextField>
+                    </children>
+                </HBox>
+
+                <ListView fx:id="chatList" VBox.vgrow="ALWAYS">
+                    <styleClass>
+                        <String fx:value="chat-list"/>
+                    </styleClass>
+                </ListView>
+            </children>
+        </VBox>
+    </center>
+
+    <right>
+        <VBox prefWidth="320" minWidth="280">
+            <styleClass>
+                <String fx:value="side-panel"/>
+            </styleClass>
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <children>
+                <SplitPane fx:id="sideSplit" orientation="VERTICAL" VBox.vgrow="ALWAYS">
+                    <styleClass>
+                        <String fx:value="side-split"/>
+                    </styleClass>
+                    <items>
+                        <VBox spacing="8">
+                            <styleClass>
+                                <String fx:value="side-section"/>
+                            </styleClass>
+                            <children>
+                                <Label text="CHATS">
+                                    <styleClass>
+                                        <String fx:value="side-title"/>
+                                    </styleClass>
+                                </Label>
+                                <ListView fx:id="conversationList" VBox.vgrow="ALWAYS">
+                                    <styleClass>
+                                        <String fx:value="conversation-list"/>
+                                    </styleClass>
+                                </ListView>
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="8">
+                            <styleClass>
+                                <String fx:value="side-section"/>
+                            </styleClass>
+                            <children>
+                                <Label text="ONLINE">
+                                    <styleClass>
+                                        <String fx:value="side-title"/>
+                                    </styleClass>
+                                </Label>
+                                <Label fx:id="onlineCountLabel" text="0 online">
+                                    <styleClass>
+                                        <String fx:value="meta-label"/>
+                                    </styleClass>
+                                </Label>
+                                <Label text="Double-click a user for private chat">
+                                    <styleClass>
+                                        <String fx:value="hint-label"/>
+                                    </styleClass>
+                                </Label>
+                                <ListView fx:id="userList" VBox.vgrow="ALWAYS">
+                                    <styleClass>
+                                        <String fx:value="users-list"/>
+                                    </styleClass>
+                                </ListView>
+                            </children>
+                        </VBox>
+                    </items>
+                </SplitPane>
+            </children>
+        </VBox>
+    </right>
+
+    <bottom>
+        <HBox spacing="10">
+            <styleClass>
+                <String fx:value="composer-bar"/>
+            </styleClass>
+            <children>
+                <TextField fx:id="inputField" promptText="Message everyone in general chat..." HBox.hgrow="ALWAYS">
+                    <styleClass>
+                        <String fx:value="composer-field"/>
+                    </styleClass>
+                </TextField>
+                <Button fx:id="imageBtn" text="Image">
+                    <styleClass>
+                        <String fx:value="secondary-button"/>
+                        <String fx:value="scalable-button"/>
+                    </styleClass>
+                </Button>
+                <Button fx:id="clearBtn" text="Clear">
+                    <styleClass>
+                        <String fx:value="secondary-button"/>
+                        <String fx:value="scalable-button"/>
+                    </styleClass>
+                </Button>
+                <Button fx:id="exportBtn" text="Export">
+                    <styleClass>
+                        <String fx:value="secondary-button"/>
+                        <String fx:value="scalable-button"/>
+                    </styleClass>
+                </Button>
+                <Button fx:id="sendBtn" text="Send">
+                    <styleClass>
+                        <String fx:value="red-button"/>
+                        <String fx:value="elevated-button"/>
+                        <String fx:value="scalable-button"/>
+                    </styleClass>
+                </Button>
+            </children>
+        </HBox>
+    </bottom>
+</BorderPane>
